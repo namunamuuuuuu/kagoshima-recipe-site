@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>かごしま郷土料理ガイド</title>
+  <meta name="description" content="鹿児島の郷土料理を写真つきで一覧表示。料理をタップすると、材料・作り方・参考動画・公式レシピリンクをまとめて確認できます。" />
+  <link rel="preconnect" href="https://www.youtube.com" />
+  <link rel="preconnect" href="https://i.ytimg.com" />
+  <link rel="stylesheet" href="kagoshima.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__glow hero__glow--one"></div>
+      <div class="hero__glow hero__glow--two"></div>
+
+      <nav class="topbar" aria-label="メインナビゲーション">
+        <a href="#top" class="brand">
+          <span class="brand__mark">薩</span>
+          <span class="brand__text">
+            <strong>かごしま郷土料理ガイド</strong>
+            <small>写真・レシピ・動画をひとまとめ</small>
+          </span>
+        </a>
+        <div class="topbar__links">
+          <a href="#recipes">料理一覧</a>
+          <a href="#sources">参考サイト</a>
+          <a href="#plan">作る順</a>
+        </div>
+      </nav>
+
+      <section class="hero__content" id="top">
+        <div class="hero__copy">
+          <p class="eyebrow">KAGOSHIMA HOME COOKING</p>
+          <h1>鹿児島に住みながら、<br />郷土料理を少しずつ自分の定番に。</h1>
+          <p class="hero__lead">
+            料理一覧を写真つきで見渡し、気になった一品をタップすると、
+            材料・作り方・参考動画・元レシピのリンクまで一気に確認できる構成です。
+            まずは「安く作りやすい料理」から回し、慣れたら週末料理へ広げられます。
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#recipes">料理を探す</a>
+            <button class="button button--ghost" type="button" id="openRecommended">最初に作る順を見る</button>
+          </div>
+
+          <div class="hero__stats" id="heroStats" aria-label="サイト統計"></div>
+        </div>
+
+        <aside class="hero__panel" aria-label="このサイトでできること">
+          <div class="hero-card">
+            <p class="hero-card__label">このサイトの設計</p>
+            <ul class="hero-card__list">
+              <li>一覧で全体像を把握</li>
+              <li>写真タップで詳細モーダル</li>
+              <li>YouTube埋め込みですぐ再現</li>
+              <li>検索・カテゴリ絞り込み対応</li>
+              <li>あとから料理を追加しやすいJS設計</li>
+            </ul>
+          </div>
+          <div class="hero-card hero-card--accent">
+            <p class="hero-card__label">おすすめの始め方</p>
+            <ol class="hero-card__list hero-card__list--ordered">
+              <li>茶節</li>
+              <li>がね</li>
+              <li>豚みそ</li>
+              <li>豚汁</li>
+              <li>ねったぼ</li>
+            </ol>
+          </div>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="control-section section" aria-labelledby="controlTitle">
+        <div class="section__header">
+          <p class="section__eyebrow">SEARCH & FILTER</p>
+          <h2 id="controlTitle">料理を探す</h2>
+          <p>
+            料理名、材料、カテゴリ、作りやすさで絞り込みできます。
+            気になった写真を押すと、その料理の詳細ページ風モーダルが開きます。
+          </p>
+        </div>
+
+        <div class="controls">
+          <label class="search-field" for="searchInput">
+            <span class="search-field__icon">⌕</span>
+            <input id="searchInput" type="search" placeholder="料理名・材料・タグで検索" autocomplete="off" />
+          </label>
+
+          <div class="filter-wrap">
+            <div class="filter-group" id="courseFilters" aria-label="料理ジャンル"></div>
+            <div class="filter-group" id="difficultyFilters" aria-label="作りやすさ"></div>
+            <div class="filter-group" id="sourceFilters" aria-label="参照元"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="plan" aria-labelledby="planTitle">
+        <div class="section__header section__header--inline">
+          <div>
+            <p class="section__eyebrow">COOKING ROADMAP</p>
+            <h2 id="planTitle">作る順の目安</h2>
+          </div>
+          <p class="section__side-note">最初は安い・早い・失敗しにくい料理から入るのがおすすめです。</p>
+        </div>
+
+        <div class="roadmap" id="roadmap"></div>
+      </section>
+
+      <section class="section" id="recipes" aria-labelledby="recipesTitle">
+        <div class="section__header section__header--inline">
+          <div>
+            <p class="section__eyebrow">RECIPE GALLERY</p>
+            <h2 id="recipesTitle">料理一覧</h2>
+          </div>
+          <p class="section__side-note" id="resultCount">0件</p>
+        </div>
+
+        <div class="recipe-grid" id="recipeGrid" aria-live="polite"></div>
+        <div class="empty-state hidden" id="emptyState">
+          <p>条件に合う料理が見つかりませんでした。</p>
+          <button type="button" class="button button--primary" id="resetFilters">絞り込みをリセット</button>
+        </div>
+      </section>
+
+      <section class="section sources" id="sources" aria-labelledby="sourcesTitle">
+        <div class="section__header">
+          <p class="section__eyebrow">SOURCE HUB</p>
+          <h2 id="sourcesTitle">参考サイト</h2>
+          <p>
+            料理詳細内のリンクは、元レシピや公式ページへ直接飛べるようにしてあります。
+            まずは下の4つをブックマークしておくと、鹿児島料理の学習導線がかなり強くなります。
+          </p>
+        </div>
+        <div class="source-grid" id="sourceGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="recipeModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal="true"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" id="closeModal" aria-label="閉じる">×</button>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <template id="recipeCardTemplate">
+    <article class="recipe-card">
+      <button class="recipe-card__button" type="button">
+        <div class="recipe-card__media-wrap">
+          <img class="recipe-card__media" alt="" loading="lazy" />
+          <div class="recipe-card__overlay">
+            <span class="recipe-card__play">詳細を見る</span>
+          </div>
+        </div>
+        <div class="recipe-card__content">
+          <div class="recipe-card__meta"></div>
+          <h3 class="recipe-card__title"></h3>
+          <p class="recipe-card__summary"></p>
+          <div class="recipe-card__tags"></div>
+        </div>
+      </button>
+    </article>
+  </template>
+
+  <script src="kagoshima.js"></script>
+</body>
+</html>
